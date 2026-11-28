@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eDPI Converter &amp; Calculator (Valorant, CS2, Fortnite, Apex)</title>
+  <meta name="description" content="Free instant eDPI Converter and Calculator for Valorant, CS2, Fortnite, Apex Legends, Overwatch 2, and R6 Siege. Convert DPI, sensitivity, and cm/360 accurately." />
+  <link rel="canonical" href="https://edpiconverter.com/" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "eDPI Converter & Calculator",
+    "url": "https://edpiconverter.com/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free eDPI calculator and cross-game mouse sensitivity converter for Valorant, CS2, Fortnite, Apex Legends, Overwatch 2, and Rainbow Six Siege."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is eDPI calculated?",
+        "acceptedAnswer": { "@type": "Answer", "text": "eDPI (effective Dots Per Inch) equals your Mouse DPI multiplied by your In-Game Sensitivity (eDPI = DPI × Sensitivity)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you compare eDPI across different games like Valorant and CS2?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Raw eDPI only compares players within the same game because each engine uses a different yaw multiplier. To convert between Valorant and CS2, match cm/360° (divide CS2 sens by 3.1818 to get Valorant sens)." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><span>eDPI</span>Converter.com</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#converter">Converter</a>
+        <a href="#pro-edpi">Pro eDPI Ranges</a>
+        <a href="#formula">Formula</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>eDPI Converter &amp; Cross-Game Sensitivity Calculator</h1>
+      <p>Calculate your true effective DPI and convert exact cm/360° mouse sensitivity between Valorant, CS2, Fortnite, Apex Legends, Overwatch 2, and R6 Siege.</p>
+    </section>
+
+    <section id="converter" class="card" aria-label="eDPI Converter Tool">
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label for="from-game">From Game</label>
+            <select id="from-game">
+              <option value="valorant" selected>Valorant</option>
+              <option value="cs2">Counter-Strike 2 (CS2)</option>
+              <option value="fortnite">Fortnite (%)</option>
+              <option value="apex">Apex Legends</option>
+              <option value="ow2">Overwatch 2</option>
+              <option value="r6">Rainbow Six Siege</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="from-dpi">Current Mouse DPI</label>
+            <input id="from-dpi" type="number" min="50" max="30000" step="50" value="800" />
+          </div>
+          <div class="field">
+            <label for="from-sens">Current In-Game Sensitivity</label>
+            <input id="from-sens" type="number" min="0.001" max="100" step="0.01" value="0.35" />
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <label for="to-game">Convert To Game</label>
+            <select id="to-game">
+              <option value="cs2" selected>Counter-Strike 2 (CS2)</option>
+              <option value="valorant">Valorant</option>
+              <option value="fortnite">Fortnite (%)</option>
+              <option value="apex">Apex Legends</option>
+              <option value="ow2">Overwatch 2</option>
+              <option value="r6">Rainbow Six Siege</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="to-dpi">Target Mouse DPI</label>
+            <input id="to-dpi" type="number" min="50" max="30000" step="50" value="800" />
+          </div>
+          <div class="field" style="display:flex;gap:10px;padding-top:24px;">
+            <button type="button" id="btn-swap" class="btn">Swap Games</button>
+            <button type="button" id="btn-copy" class="btn">Copy Result</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-box" style="margin-top:12px;">
+        <div>
+          <div class="metric-lbl">Your eDPI</div>
+          <div id="out-edpi" class="metric-val">280</div>
+          <div id="out-pro-range" class="metric-lbl" style="margin-top:4px;">Valorant Pro Range: 200 – 360 eDPI</div>
+        </div>
+        <div>
+          <div class="metric-lbl">Converted Sensitivity</div>
+          <div id="out-to-sens" class="metric-val">0.8909</div>
+          <div class="metric-lbl">Target eDPI: <strong id="out-to-edpi">712.73</strong></div>
+        </div>
+        <div>
+          <div class="metric-lbl">cm / 360°</div>
+          <div id="out-cm360" class="metric-val">46.66 cm</div>
+          <div class="metric-lbl">Inches / 360°: <strong id="out-in360">18.37 in</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <article id="pro-edpi" class="card">
+        <h2>Pro Player eDPI Ranges by Game</h2>
+        <table class="ref-table">
+          <thead><tr><th>Game</th><th>Typical Pro eDPI</th><th>Sweet-Spot cm/360°</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Valorant</strong></td><td>200 – 360</td><td>35 – 60 cm</td></tr>
+            <tr><td><strong>CS2</strong></td><td>680 – 1,100</td><td>37 – 61 cm</td></tr>
+            <tr><td><strong>Apex Legends</strong></td><td>800 – 1,400</td><td>30 – 52 cm</td></tr>
+            <tr><td><strong>Overwatch 2</strong></td><td>3,200 – 5,600</td><td>28 – 48 cm</td></tr>
+            <tr><td><strong>Fortnite (%)</strong></td><td>4,000 – 8,000</td><td>24 – 45 cm</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="formula" class="card">
+        <h2>How eDPI &amp; Cross-Game Conversion Work</h2>
+        <p><strong>eDPI Formula:</strong> <code>eDPI = Mouse DPI × In-Game Sensitivity</code>. For example, <code>800 DPI × 0.35</code> in Valorant equals <code>280 eDPI</code>—identical to <code>1600 DPI × 0.175</code>.</p>
+        <p>Because each game engine uses a different yaw multiplier (<code>0.07</code> for Valorant vs <code>0.022</code> for CS2/Apex), <strong>true cross-game conversion</strong> matches your physical <strong>cm/360°</strong> distance so your muscle memory stays identical.</p>
+      </article>
+    </div>
+
+    <section class="card">
+      <h2>Game-Specific eDPI Calculators &amp; Guides</h2>
+      <p>
+        <a href="/valorant-edpi-calculator/">Valorant eDPI</a> &middot;
+        <a href="/cs2-edpi-calculator/">CS2 eDPI</a> &middot;
+        <a href="/cs2-to-valorant-converter/">CS2 to Valorant</a> &middot;
+        <a href="/fortnite-edpi-calculator/">Fortnite eDPI</a> &middot;
+        <a href="/apex-legends-edpi-calculator/">Apex Legends eDPI</a> &middot;
+        <a href="/overwatch-2-edpi-calculator/">Overwatch 2 eDPI</a> &middot;
+        <a href="/guides/cm-per-360-explained/">cm/360° &amp; Aim Guide</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>edpiconverter.com</strong> — Free FPS eDPI &amp; sensitivity converter. | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

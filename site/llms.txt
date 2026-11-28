@@ -1,0 +1,11 @@
+# edpiconverter.com
+> Free eDPI calculator and cross-game mouse sensitivity converter (cm/360° accurate) for Valorant, CS2, Fortnite, Apex Legends, Overwatch 2, and R6 Siege.
+
+## Tools & Guides
+- [Valorant eDPI Calculator & Pro Benchmarks](https://edpiconverter.com/valorant-edpi-calculator/): Calculate your Valorant eDPI (DPI × Sensitivity), check cm/360° (13,063 / eDPI), and compare against 668+ Valorant pros (median 231 eDPI).
+- [Counter-Strike 2 (CS2) eDPI Calculator](https://edpiconverter.com/cs2-edpi-calculator/): Free CS2 eDPI calculator and cm/360° converter. Compare your Counter-Strike 2 eDPI against the 680–1,100 pro range.
+- [CS2 to Valorant Sensitivity Converter](https://edpiconverter.com/cs2-to-valorant-converter/): Convert CS2 sensitivity to Valorant (divide by 3.1818) and Valorant to CS2 (multiply by 3.1818) with exact cm/360° matching.
+- [Fortnite eDPI Calculator &amp; Converter](https://edpiconverter.com/fortnite-edpi-calculator/): Calculate Fortnite eDPI (DPI × X/Y %) and convert Fortnite sensitivity to Valorant, CS2, or Apex Legends.
+- [Apex Legends eDPI Calculator](https://edpiconverter.com/apex-legends-edpi-calculator/): Free Apex Legends eDPI calculator (0.022 yaw) and cross-game converter to Valorant, CS2, and Overwatch 2.
+- [Overwatch 2 eDPI Calculator](https://edpiconverter.com/overwatch-2-edpi-calculator/): Calculate Overwatch 2 eDPI (3,200–5,600 pro range) and convert sensitivity cleanly to Valorant, CS2, or Apex.
+- [cm/360° Explained &amp; 4-Step Aim Sensitivity Test](https://edpiconverter.com/guides/cm-per-360-explained/): Learn how cm/360° works, why Windows pointer speed doesn't affect Raw Input games, and the 4-step 180° flick test.
