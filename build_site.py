@@ -13,7 +13,7 @@ DOMAIN = "https://edpiconverter.com"
 PAGES = [
     {
         "path": "/valorant-edpi-calculator/",
-        "title": "Valorant eDPI Calculator & Pro Settings (2026) — edpiconverter.com",
+        "title": "Valorant eDPI Calculator & Pro Benchmarks (2026)",
         "desc": "Calculate your Valorant eDPI (DPI × Sensitivity), check cm/360° (13,063 / eDPI), and compare against 668+ Valorant pros (median 231 eDPI).",
         "h1": "Valorant eDPI Calculator & Pro Benchmarks",
         "sub": "Formula: eDPI = Mouse DPI × Valorant Sensitivity | cm/360° = 13,063 ÷ eDPI",
@@ -32,7 +32,7 @@ PAGES = [
     },
     {
         "path": "/cs2-edpi-calculator/",
-        "title": "CS2 eDPI Calculator & Pro Sensitivity Range — edpiconverter.com",
+        "title": "CS2 eDPI Calculator & Pro Sensitivity Range",
         "desc": "Free CS2 eDPI calculator and cm/360° converter. Compare your Counter-Strike 2 eDPI against the 680–1,100 pro range.",
         "h1": "Counter-Strike 2 (CS2) eDPI Calculator",
         "sub": "Yaw: 0.022°/count | Typical CS2 Pro Range: 680 – 1,100 eDPI",
@@ -51,7 +51,7 @@ PAGES = [
     },
     {
         "path": "/cs2-to-valorant-converter/",
-        "title": "CS2 to Valorant Sensitivity & eDPI Converter — edpiconverter.com",
+        "title": "CS2 to Valorant Sensitivity & eDPI Converter",
         "desc": "Convert CS2 sensitivity to Valorant (divide by 3.1818) and Valorant to CS2 (multiply by 3.1818) with exact cm/360° matching.",
         "h1": "CS2 to Valorant Sensitivity Converter",
         "sub": "Exact Conversion: Valorant Sens = CS2 Sens ÷ 3.1818 | CS2 Sens = Valorant Sens × 3.1818",
@@ -73,7 +73,7 @@ PAGES = [
     },
     {
         "path": "/fortnite-edpi-calculator/",
-        "title": "Fortnite eDPI Calculator & Sensitivity Converter — edpiconverter.com",
+        "title": "Fortnite eDPI Calculator & Sens Converter",
         "desc": "Calculate Fortnite eDPI (DPI × X/Y %) and convert Fortnite sensitivity to Valorant, CS2, or Apex Legends.",
         "h1": "Fortnite eDPI Calculator &amp; Converter",
         "sub": "Typical Competitive Fortnite Range: 4,000 – 8,000 eDPI (e.g. 800 DPI × 6.5%)",
@@ -87,7 +87,7 @@ PAGES = [
     },
     {
         "path": "/apex-legends-edpi-calculator/",
-        "title": "Apex Legends eDPI Calculator & Sens Converter — edpiconverter.com",
+        "title": "Apex Legends eDPI Calculator & Sens Converter",
         "desc": "Free Apex Legends eDPI calculator (0.022 yaw) and cross-game converter to Valorant, CS2, and Overwatch 2.",
         "h1": "Apex Legends eDPI Calculator",
         "sub": "Yaw: 0.022°/count (Matches CS2 Hipfire) | Pro Range: 800 – 1,400 eDPI",
@@ -101,7 +101,7 @@ PAGES = [
     },
     {
         "path": "/overwatch-2-edpi-calculator/",
-        "title": "Overwatch 2 eDPI Calculator & Sens Converter — edpiconverter.com",
+        "title": "Overwatch 2 eDPI Calculator & Sens Converter",
         "desc": "Calculate Overwatch 2 eDPI (3,200–5,600 pro range) and convert sensitivity cleanly to Valorant, CS2, or Apex.",
         "h1": "Overwatch 2 eDPI Calculator",
         "sub": "Yaw: 0.0066°/count | Typical OW2 Pro Range: 3,200 – 5,600 eDPI",
@@ -115,7 +115,7 @@ PAGES = [
     },
     {
         "path": "/guides/cm-per-360-explained/",
-        "title": "cm/360° & How to Find Your Perfect Sensitivity — edpiconverter.com",
+        "title": "cm/360° & How to Find Your FPS Sensitivity",
         "desc": "Learn how cm/360° works, why Windows pointer speed doesn't affect Raw Input games, and the 4-step 180° flick test.",
         "h1": "cm/360° Explained &amp; 4-Step Aim Sensitivity Test",
         "sub": "Physical mousepad distance is the only universal truth across FPS games.",
@@ -167,11 +167,16 @@ def render_page(p: dict) -> str:
       <p>{p['sub']}</p>
     </section>
     {p['body']}
+    <article class="card">
+      <h3>Why cm/360° &amp; Raw Input Matter</h3>
+      <p>Every competitive FPS converts mouse counts into degrees using an engine yaw multiplier. Because <code>eDPI = DPI &times; Sensitivity</code> only works inside a single engine, matching physical <strong>cm/360&deg;</strong> distance preserves muscle memory when switching DPI (400 vs 800 vs 1600) or moving between Valorant, CS2, Apex Legends, Fortnite, and Overwatch 2. Modern titles read raw sensor input directly, bypassing Windows pointer acceleration.</p>
+      <p><strong>Sources &amp; Methodology:</strong> Engine yaw constants (Valorant 0.07, CS2/Apex 0.022, Overwatch 2 0.0066, R6 0.0057296) &amp; 2026 pro sensitivity benchmarks. <strong>Last Updated:</strong> November 28, 2026.</p>
+    </article>
     <p><a class="btn" href="{p['deep']}">{p['cta']} &rarr;</a></p>
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p><strong>edpiconverter.com</strong> — Free FPS eDPI &amp; sensitivity converter. | <a href="/">Home</a> | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">llms.txt</a></p>
+      <p><strong>edpiconverter.com</strong> — Free FPS eDPI &amp; sensitivity converter. | <a href="/">Home</a> | <a href="/about/">About</a> | <a href="/privacy/">Privacy</a> | <a href="/contact/">Contact</a> | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">llms.txt</a></p>
     </div>
   </footer>
 </body>
@@ -180,7 +185,12 @@ def render_page(p: dict) -> str:
 
 def main():
     urls = [f"{DOMAIN}/"]
-    for p in PAGES:
+    trust = [
+        {"path": "/about/", "title": "About Us — edpiconverter.com", "desc": "Yaw methodology and pro eDPI data sources.", "h1": "About edpiconverter.com", "sub": "Accurate cm/360° math for competitive FPS players.", "deep": "/", "cta": "Open Converter", "body": "<article class='card'><h2>Methodology</h2><p>edpiconverter.com calculates exact physical 360-degree turn distance using verified game engine yaw multipliers (Valorant 0.07, CS2/Apex 0.022, Overwatch 2 0.0066, Fortnite 0.005555, R6 0.0057296).</p></article>"},
+        {"path": "/privacy/", "title": "Privacy Policy — edpiconverter.com", "desc": "Client-side sensitivity calculation privacy policy.", "h1": "Privacy Policy", "sub": "Zero server-side tracking of your mouse settings.", "deep": "/", "cta": "Open Converter", "body": "<article class='card'><h2>Client-Side Processing</h2><p>All eDPI and cm/360° conversions run locally in your browser. Standard server access logs and third-party analytics/ad networks (such as AdSense, Adsterra, or Google Analytics, if enabled) may use cookies subject to your browser settings.</p></article>"},
+        {"path": "/contact/", "title": "Contact Us — edpiconverter.com", "desc": "Report yaw updates or request new FPS games.", "h1": "Contact edpiconverter.com", "sub": "Request a game or report an engine yaw update.", "deep": "/", "cta": "Open Converter", "body": "<article class='card'><h2>Get in Touch</h2><p>Open an issue at <a href='https://github.com/mesalex/edpiconverter'>github.com/mesalex/edpiconverter</a> or email <strong>hello@edpiconverter.com</strong>.</p></article>"},
+    ]
+    for p in PAGES + trust:
         out = os.path.join(SITE_DIR, p["path"].lstrip("/"), "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
