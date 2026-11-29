@@ -183,14 +183,59 @@ def render_page(p: dict) -> str:
 </html>"""
 
 
+def _build_pair_pages() -> list[dict]:
+    yaws = {
+        "valorant": ("Valorant", 0.07, [0.20, 0.25, 0.30, 0.35, 0.40, 0.50]),
+        "cs2": ("CS2", 0.022, [0.70, 0.90, 1.00, 1.15, 1.30, 1.60]),
+        "apex": ("Apex Legends", 0.022, [0.80, 1.00, 1.20, 1.40, 1.60, 2.00]),
+        "fortnite": ("Fortnite (%)", 0.005555, [4.0, 5.5, 6.5, 8.0, 10.0, 12.0]),
+        "ow2": ("Overwatch 2", 0.0066, [3.0, 3.8, 4.5, 5.2, 6.0, 7.5]),
+        "r6": ("Rainbow Six Siege", 0.005729578, [5.0, 7.0, 8.0, 10.0, 12.0, 15.0]),
+    }
+    pairs = [
+        ("valorant", "cs2"), ("valorant", "apex"), ("apex", "valorant"),
+        ("fortnite", "valorant"), ("valorant", "fortnite"),
+        ("cs2", "apex"), ("apex", "cs2"),
+        ("ow2", "valorant"), ("valorant", "ow2"), ("r6", "valorant"),
+    ]
+    out = []
+    for a, b in pairs:
+        na, ya, samples = yaws[a]
+        nb, yb, _ = yaws[b]
+        ratio = ya / yb
+        rows = ""
+        for sa in samples:
+            sb = sa * ratio
+            cm = (360.0 / (800 * sa * ya)) * 2.54
+            rows += f"<tr><td>{sa:.3f}</td><td><strong>{sb:.4f}</strong></td><td>{cm:.2f} cm</td></tr>"
+        inv_path = f"/{b}-to-{a}-converter/"
+        inv_link = f'<p>Need the reverse? <a href="{inv_path}">Convert {nb} to {na} &rarr;</a></p>' if (b, a) in pairs or (b == "cs2" and a == "valorant") else ""
+        out.append({
+            "path": f"/{a}-to-{b}-converter/",
+            "title": f"{na} to {nb} Sensitivity Converter",
+            "desc": f"Convert {na} sensitivity to {nb} (×{ratio:.4f}) with exact cm/360° matching at 400, 800, and 1600 DPI.",
+            "h1": f"{na} to {nb} Sensitivity Converter",
+            "sub": f"Exact Multiplier: {nb} Sens = {na} Sens × {ratio:.4f}",
+            "deep": f"/?from={a}&to={b}&dpi=800&sens={samples[2]}",
+            "cta": f"Convert {na} to {nb} Now",
+            "body": f"""<article class="card"><h2>Pre-Computed {na} &rarr; {nb} Table (800 DPI)</h2>
+            <table class="ref-table"><thead><tr><th>{na} Sens</th><th>{nb} Sens</th><th>cm/360°</th></tr></thead><tbody>{rows}</tbody></table>
+            {inv_link}</article>"""
+        })
+    return out
+
+
 def main():
     urls = [f"{DOMAIN}/"]
+    pair_pages = _build_pair_pages()
+    sibling_links = " &middot; ".join(f'<a href="{x["path"]}">{x["h1"].replace(" Sensitivity Converter","")}</a>' for x in pair_pages)
     trust = [
         {"path": "/about/", "title": "About Us — edpiconverter.com", "desc": "Yaw methodology and pro eDPI data sources.", "h1": "About edpiconverter.com", "sub": "Accurate cm/360° math for competitive FPS players.", "deep": "/", "cta": "Open Converter", "body": "<article class='card'><h2>Methodology</h2><p>edpiconverter.com calculates exact physical 360-degree turn distance using verified game engine yaw multipliers (Valorant 0.07, CS2/Apex 0.022, Overwatch 2 0.0066, Fortnite 0.005555, R6 0.0057296).</p></article>"},
         {"path": "/privacy/", "title": "Privacy Policy — edpiconverter.com", "desc": "Client-side sensitivity calculation privacy policy.", "h1": "Privacy Policy", "sub": "Zero server-side tracking of your mouse settings.", "deep": "/", "cta": "Open Converter", "body": "<article class='card'><h2>Client-Side Processing</h2><p>All eDPI and cm/360° conversions run locally in your browser. Standard server access logs and third-party analytics/ad networks (such as AdSense, Adsterra, or Google Analytics, if enabled) may use cookies subject to your browser settings.</p></article>"},
         {"path": "/contact/", "title": "Contact Us — edpiconverter.com", "desc": "Report yaw updates or request new FPS games.", "h1": "Contact edpiconverter.com", "sub": "Request a game or report an engine yaw update.", "deep": "/", "cta": "Open Converter", "body": "<article class='card'><h2>Get in Touch</h2><p>Open an issue at <a href='https://github.com/mesalex/edpiconverter'>github.com/mesalex/edpiconverter</a> or email <strong>hello@edpiconverter.com</strong>.</p></article>"},
     ]
-    for p in PAGES + trust:
+    for p in PAGES + pair_pages + trust:
+        p["body"] = p["body"] + f'<article class="card"><h3>Related Cross-Game Converters</h3><p>{sibling_links}</p></article>' if p in pair_pages else p["body"]
         out = os.path.join(SITE_DIR, p["path"].lstrip("/"), "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
